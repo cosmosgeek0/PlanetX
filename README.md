@@ -13,4 +13,10 @@ To reproduce the selected results from a checkout, install the dependencies list
 
 [Download the complete infrared research package](infrared-research.zip). It contains both manuscripts, 11 input CSVs with a provenance guide, the analysis program, figures, numerical results, and the experiment index. Extract it and follow the enclosed README to repeat the selected calculations. The handoff identifies which archival observations would be needed to test the remaining interpretations.
 
+## Survey follow-up and controls
+
+[Source association, spectral flux and archival footprints](03_source_association_and_survey_controls.md) examines how often two unrelated detections pass a proposed matching rule. In two versions of a SPHEREx analysis, randomly shifted positions produced a passing match in 36 of 50 and 31 of 50 trials. The note also gives the measurements from four exposures in a separate case, a conditional orbital test for an optical pair, and a correction to the assumed size of historical photographic plates.
+
+[Data and reproduction programs](follow-up-data.zip) · [Observational sources and verification status](follow-up-sources.md)
+
 Correspondence: admin@cosmosgeek.org · b321014@iiit-bh.ac.in. Research and drafting involved ChatGPT.
