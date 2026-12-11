@@ -1,0 +1,19 @@
+# Numerical inputs and provenance
+
+These are small factual transcriptions from published tables, figures and public calibration/pointing records, assembled in private Lane A experiments A001–A086 (6–9 December 2026). They are **not** newly acquired images or observations. Blank entries mean unavailable, not zero. No original scan image, copyrighted figure, private ledger, personal metadata or full third-party catalogue is distributed here. Verify all transcriptions against the cited originals before quantitative scientific reuse. Only the IRAS response table and Phan preprint were checked afresh during package preparation; other transcriptions are from the ledger. No blanket license is asserted over third-party material.
+
+| File | Source and meaning |
+|---|---|
+| `iras_response.csv` | [NASA LAMBDA IRAS relative spectral response](https://lambda.gsfc.nasa.gov/data/interfaces/iras/spectral_resp.html), [color correction convention](https://lambda.gsfc.nasa.gov/data/interfaces/iras/colorcorr.html). Measured instrument calibration, not source flux. |
+| `candidates.csv` | [Phan et al. 2025, Table 2/Fig. 6](https://doi.org/10.1017/pasa.2025.10024); [Chen et al. 2025, Table 2](https://doi.org/10.1017/pasa.2025.10037). Aggregate source coordinates in degrees; Chen ellipse refers to catalogue, not each visit; individual errors absent. |
+| `chen_scan_times.csv` | [Chen et al., Fig. 6](https://arxiv.org/abs/2506.12854). UTC panel labels; image observations described qualitatively. No calibrated pixel or individual centroid. |
+| `iras_scan_targets.csv` | [NASA PDS SCAN.TAB](https://sbnarchive.psi.edu/pds3/iras/IRAS_6_SDR_SATELLITE_STATUS_V1_1/data/scan.tab), [label](https://sbnarchive.psi.edu/pds3/iras/IRAS_6_SDR_SATELLITE_STATUS_V1_1/data/scan.lbl), A035. First nine columns are archive pointing metadata; final two columns are predicted crossings, not detections. |
+| `iras_detector_targets.csv` | Derived A036 geometric interception estimates from [IRAS Explanatory Supplement, II.C.3](https://irsa.ipac.caltech.edu/IRASdocs/exp.sup/ch2/C4.html) and preceding file. No detector flux or verified mask. |
+| `sedgwick_pairs.csv` | [Sedgwick & Serjeant (2022), Figs 6 and 8](https://doi.org/10.1093/mnras/stac2044). Figure-label positions; both same-frame B1950 and J2000 plausible; no individual epochs. Author distances/temperatures are models. Authors rejected their search candidates. |
+| `rowan_scan_counts.csv` | [Rowan-Robinson (2021 preprint, Table 3)](https://arxiv.org/abs/2111.03831), counts of published SCANPI entries above 2.5, not independent measurements or randomized blanks. |
+| `4c41_centroids.csv` | [Wylezalek et al. (2013), Table 3](https://doi.org/10.1093/mnras/sts264), [table](https://academic.oup.com/view-large/91772824). PACS 160 µm 2010-10-12 (ObsIDs 1342206336/7); SPIRE 250 µm 2010-09-21 (1342204958). Positions encoded as RA seconds of time after 06:50:00 and declination arcseconds after +41:00:00. IDs across instruments are author labels, not proof of identity. |
+| `4c41_mambo.csv` | [Greve et al. (2007), Table 1](https://doi.org/10.1111/j.1365-2966.2007.12292.x). 1.2 mm source centroids from combined 2004–05 observations; declination offsets from +41:30:00, NOT +41:00:00. |
+| `m17swex_visits.csv` | [Park et al. (2024), AJ 168:122, Table 1](https://arxiv.org/abs/2407.03445). Actual MJD, scan and RMS; one observation excluded as in original work. No moving-source pixels. |
+| `gaston_runs.csv` | [Zhou et al. (2026), Table 1](https://doi.org/10.1093/mnras/stag459). Median run noise and date ranges; not per-source noise or exact timestamps. |
+
+See `notes/experiment_index.md` for the broader evidence inventory and `results/reproduction.json` for the actual package rerun. Recreated code does not reproduce all 86 historic experiments; a ledger-only result must remain labelled as such.
