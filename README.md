@@ -20,3 +20,7 @@ To reproduce the selected results from a checkout, install the dependencies list
 [Data and reproduction programs](follow-up-data.zip) · [Observational sources and verification status](follow-up-sources.md)
 
 Correspondence: admin@cosmosgeek.org · b321014@iiit-bh.ac.in. Research and drafting involved ChatGPT.
+
+## Independent observational controls
+
+[Two observational controls for moving-source verification](04_observational_controls.md) supplies the DECam positions that expose a false three-source association. All three objects appear in the same withheld exposures, at different positions. A second example uses a known trans-Neptunian object's occultation to test predicted near misses against observations from independent sites. The model passes the four near-miss tests while retaining sizeable timing errors at held-out sites. [Tables, reproduction code and results](observational-controls.zip).
