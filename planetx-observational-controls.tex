@@ -1,0 +1,877 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Spectral and optical source association: observational controls for distant-body searches},
+  pdfauthor={Correspondence: admin@cosmosgeek.org · b321014@iiit-bh.ac.in},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Spectral and optical source association: observational controls
+for distant-body searches}
+\author{Correspondence: admin@cosmosgeek.org · b321014@iiit-bh.ac.in}
+\date{11 December 2026}
+
+\usepackage{seqsplit}\usepackage{xurl}\setlength{\emergencystretch}{3em}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+We examine observational controls for distant-body source association
+using published catalogs, cached spectral products and a known
+occultation. Two overlapping reductions of a reported SPHEREx pair yield
+at least one passing association in 36/50 and 31/50 shifted-coordinate
+trials. The three reported flux medians lack channel-specific
+uncertainties and do not establish a simultaneous color. A distinct
+four-exposure same-session case gives aperture fluxes of 290--368 µJy,
+with empirical displaced-aperture MAD noise of 72--109 µJy. A necessary
+bound-motion test rejects one reported optical linkage under a radius
+floor of 100 AU. Two withheld DECam exposures each contain all three
+groups in a proposed moving-source linkage, separated by 63--144 arcsec,
+directly vetoing that association. A translating ellipse fitted to eight
+positive 2002 TC302 occultation sites predicts zero crossings at four
+observed near-miss sites, but held-out timing RMS is 6.58 s versus 1.78
+s in training. A corrected nominal historical film radius also reduces
+sampled geometric overlap. These controls demonstrate why source
+association, measurement uncertainty, and independent predictive
+validation must be treated separately. No new planetary detection or
+sky-wide exclusion is claimed.
+\end{abstract}
+
+\textbf{Disclosure.} Research, numerical analysis, source extraction and
+manuscript preparation involved ChatGPT. This is an AI-assisted
+technical research note, not peer reviewed. Original observations are
+credited to their respective authors and archives; no third-party
+license is asserted.
+
+\section{SPHEREx paired-source audit}\label{spherex-paired-source-audit}
+
+\subsection{Inputs and source
+association}\label{inputs-and-source-association}
+
+Source IDs 64904007030800 and 64940007013300 identify upstream SkyShift
+linked sources, \textbf{not native SPHEREx observation IDs}. The older
+and later reports at S1/S2 give identical coordinates and mean epochs:
+123.334145°, +18.174917°, MJD 60975.2943 (visit 1) and 123.069556°,
++18.234311°, MJD 61144.9956 (visit 2). Times are in UTC according to the
+upstream API contract; exact per-dot midpoint and astrometric covariance
+are unavailable. The upstream separation is 929.8 arcsec, baseline
+169.7013 days. Both reports give three dots per source and one common
+detector. The reported distance interval 404.1--445.9 AU is a model
+output conditional on linking the two sources, not a measured or
+posterior distance.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2353}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Visit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Detector
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Reported median flux (µJy)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Max source SNR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Flux error
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & D3 & 435.56 & 6.55 & not reported \\
+2 & D3 & 354.77 & 15.29 & not reported \\
+2 & D4 & 905.85 & 15.29 & not reported \\
+\end{longtable}\endgroup
+
+SNR is a source-level maximum, repeated for rows of the same source,
+\textbf{not} a band-specific SNR; dividing the median flux by this SNR
+does not yield a justified photometric uncertainty. Blank bands are
+missing, not upper limits. D3 covers 1.636--2.421 µm, D4 2.423--3.822 µm
+(S8). The upstream pipeline constructs detector flux statistics from
+multiple channel/dot values (S4). The API documents aperture calibration
+conventions (a factor of 1.033 in relevant products); the final
+calibration of each contributing dot to these particular medians is not
+established. Do not apply that factor again. D3 and D4 do not observe
+the same sky position simultaneously in the focal-plane geometry (D1/D4,
+D2/D5 and D3/D6 do). Thus the visit-2 D4/D3 ratio is not a simultaneous
+measured color. The older ratio D3 B/A = 0.8145 from the absolute
+fluxes; the later report instead lists 0.948, without new absolute flux
+medians. They are distinct versions, not independent detections; do not
+combine the later ratio with the older medians. The later report's
+0.6969 and older report's 0.6604 pair scores are model consistency
+statistics, not probabilities of planetary identity.
+
+\subsection{Chance associations}\label{chance-associations}
+
+The upstream method cyclically translates positions of later-visit
+orphan sources within their field by 25--75\% of its width in both
+coordinates and repeats the pairing. The complete two arrays of 50
+counts are in \texttt{data/pair\_runs.json}. Recomputed results:
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Report
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Tested pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Observed passing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Shifted trials with ≥1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean passing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Empirical fraction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Add-one fraction
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Older S1 & 892 & 1 & 36/50 & 1.50 & .72 & .7255 \\
+Later S2 & 709 & 1 & 31/50 & .92 & .62 & .6275 \\
+\end{longtable}\endgroup
+
+The reported Poisson probabilities are .781288 and .6094. Directly
+evaluating \texttt{1-exp(-mean)} from the supplied empirical means gives
+.77687 and .60148. The small differences are preserved, not silently
+reconciled. The empirical fractions are sufficient for the conclusion.
+Wilson intervals in \texttt{results/reproduction.json} are descriptive,
+not calibrated confidence intervals if cyclic controls are dependent. No
+multiplied p-value, calibrated posterior, or inference of survey
+completeness is appropriate. The published 0.966 recovery refers to
+catalog-level pairing injections, not detector/image detection. Chance
+association is an adequate explanation.
+
+\subsection{Conditional flux
+plausibility}\label{conditional-flux-plausibility}
+
+Convert solar irradiance density per micrometre to flux density using
+\texttt{Sν{[}µJy{]}\ =\ Fλ{[}W\ m⁻²\ µm⁻¹{]}\ ×\ λ{[}µm{]}²\ ×\ 10²⁶/c}.
+The tabulated maxima within D3 and D4 in S3 are respectively
+2.05910038×10²⁰ and 1.10981317×10²⁰ µJy at 1 AU. For zero phase,
+geometric albedo p, heliocentric r and observer distance Δ in AU, and
+radius R in Earth radii, the gray reflected model gives
+\texttt{Fν\ =\ Sν\ p\ (R\ ×\ 6371\ /\ 149597870.7)²\ /\ (r²\ Δ²)}.
+Choosing Δ=r−1.02, p=1 and the maximum tabulated solar flux density is
+favorable to reflection. At 404.1 AU the coefficients are 14.07608 and
+7.58672 µJy per squared Earth radius; the required radii for the three
+medians are 5.56, 5.02 and 10.93 Earth radii (p=1); for p=.4, 8.80, 7.94
+and 17.28 Earth radii. Across even the optimistic range 395.75--482.5 AU
+the D4 radius requirement is 10.48--15.58 Earth radii at p=1. For a
+2-Earth-radius reflector at 395.75 AU, D3 and D4 model ceilings are
+61.22 and 32.99 µJy. These are conditional model ceilings, not physical
+absolutes (geometric albedo can exceed 1; thermal emission, spectral
+structure, blending and calibration errors matter). The ratio of the
+sampled D4 maximum to D3 minimum is 1.00117; the measured B ratio 2.553
+is not a normal gray, reflected, unchanged-source ratio under these
+assumptions. Non-simultaneity and unknown errors prevent a calibrated
+color exclusion.
+
+For R=2 Earth radii at 404.1 AU, the residual after maximal modeled
+reflection requires equivalent uniform brightness temperatures of about
+286, 283 and 203 K at the respective longest band wavelengths. This is
+not an effective temperature inference. Fortney et al.~(S9) demonstrate
+that atmospheric windows can produce near-IR thermal radiation very
+unlike a 35--50 K blackbody. The data disfavor the specified small gray
+reflector, but do not rule out all atmospheric models or larger
+reflectors. No statistically meaningful radius estimate is made.
+
+\subsection{Product mapping limits}\label{product-mapping-limits}
+
+\texttt{data/exposure\_\allowbreak{}mapping.csv} separates source-level visit
+medians, actual observation identifiers, and product-routing metadata.
+The only exact candidate-specific \emph{follow-up} native filename
+recovered from earlier public metadata is
+\texttt{level2\_\allowbreak{}2026W42\_\allowbreak{}2A\_\allowbreak{}0481\_\allowbreak{}1D4\_\allowbreak{}spx\_\allowbreak{}l2b-\allowbreak{}v27-\allowbreak{}2026-\allowbreak{}302.fits}, MJD
+61330.638672, QR3; full locator in table. Its WCS, valid pixels, flux
+and calibration were not retrieved. It is not a member of the two
+discovery visits and is not a third detection or nondetection. Native
+filenames for the contributing dots of either D042 source remain
+unknown. No invented mapping from SkyShift IDs to native observation
+IDs. Do not mix QR2 routing metadata with DR1/QR3 fluxes. The separate
+per-exposure case below has exact frame identities.
+
+\section{Per-exposure SPHEREx photometry
+control}\label{per-exposure-spherex-photometry-control}
+
+The public resampled cache for \texttt{hunt-\allowbreak{}665180071278-\allowbreak{}87799171} is
+centered at RA 127.133793°, Dec +20.864598°. This is a different
+upstream source from D042. The manifest specifies four exposures of
+detector 4 with observation IDs \texttt{2025W43\_2A\_0032\_1} through
+\texttt{\_4}, one exposure each, spanning 6.471 minutes between
+midpoints. These comprise \textbf{one same-session exposure group}, not
+four independent nights. Two same-MJD D1 measurements correspond to the
+D4 group, but exact native D1 filenames are unavailable. All four cached
+images (195×195 little-endian uint16, 76,050 bytes each, raw zero
+invalid) were re-read at the pinned commit, their per-frame scale/zero
+applied in MJy/sr, and the recorded aperture results reproduced. This is
+not a native FITS reduction.
+
+Use radius 2 px and median sky in annulus 5--8 px, center pixel (97,97),
+scale 6.15 arcsec/px, requiring ≥12 valid core and ≥70 valid annular
+pixels. Convert surface brightness times pixel solid angle to µJy via
+\texttt{1e12*(6.15/206264.806247)\^{}2}; no aperture correction is
+added. Displace 36 apertures (radii 12, 24, 36 px, 12 evenly spaced
+angles each, round to nearest pixel). Retain signed flux including
+ordinary sources; estimate noise as 1.4826 × MAD of valid control
+fluxes. Valid counts 36/35/35/36; raw-target exceedances 2/3/3/0. Actual
+displaced values and calibration parameters are preserved. Recomputed
+aperture fluxes 302.989, 346.554, 289.887, 368.440 µJy; MAD noise
+78.809, 72.066, 84.826, 108.543 µJy; subtract control medians before
+computing nominal SNR. Independent-error weighted result 342.54±41.62
+µJy is an illustrative within-session statistic, not a global detection
+significance or a validated integrated spectrum. Same-session errors,
+chosen target selection, ordinary sources, correlated background, and
+resampling matter.
+
+Upstream forced fixed-coordinate fluxes and quoted errors (S6, all
+selected rows unsaturated) are tabulated separately from our aperture
+estimates. Wavelength-matched D4 comparison of visits yields a nominal
+weighted decrease of 322.83±41.38 µJy and χ²=64.736 for four differences
+if errors are independent. These are fixed-position, not predicted
+moving-track fluxes. Same-MJD D1/D4 pairs in visit 1 disagree with a
+gray 5772 K solar spectral template: predicted D1 \textasciitilde1046
+and 880 µJy from D4, observed 57.3±91.9 and 243.2±91.1 µJy. Real
+non-gray spectra and ordinary red transient/residual explanations remain
+possible. The D1/D4 pairing is legitimate same-time comparison; the D042
+D3/D4 comparison is not. No claim of moving-body confirmation or
+exclusion follows. Native mask, variance, ePSF, calibration and a
+moving-source forced-photometry pipeline would be necessary to establish
+completeness. The raw public cached binaries are linked and hash-checked
+by \texttt{analysis/replay\_\allowbreak{}frames.py}, not bundled.
+
+\subsection{Per-exposure aperture
+measurements}\label{per-exposure-aperture-measurements}
+
+All identifiers below have prefix \texttt{2025W43\_2A\_0032\_}. Flux and
+MAD noise are in µJy; flux is before subtraction of the
+displaced-control median.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.23}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.14}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.13}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.14}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.13}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.13}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Suffix
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+MJD UTC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Flux
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+MAD noise
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Valid controls
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exceed.
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 60971.644488 & 302.989 & -38.272 & 78.809 & 36 & 2 \\
+2 & 60971.645980 & 346.554 & -1.200 & 72.066 & 35 & 3 \\
+3 & 60971.647472 & 289.887 & -27.082 & 84.826 & 35 & 3 \\
+4 & 60971.648982 & 368.440 & -6.583 & 108.543 & 36 & 0 \\
+\end{longtable}\endgroup
+
+\section{Rubin association semantics}\label{rubin-association-semantics}
+
+The PPDB definition (S10, 2026-12-07 schema) assigns each DiaSource to a
+DiaObject or a Solar System object; the DiaObject ID is null for an
+SSObject association. A strict both-identifiers-zero filter can
+therefore be structurally empty. In PPDB select the relevant
+non-SSObject-associated detections by its actual schema
+(e.g.~DiaObjectId IS NOT NULL under the stated exclusive association
+rule), preserving individual source astrometry and association history.
+In DP1 the \texttt{ssObjectId} value 0 denotes no SSObject association.
+Do not assume a column or sentinel from a different release exists in
+PPDB. Check available SSObservation/association tables, row counts,
+flags, quality, timing, local source density and valid detector coverage
+before filtering. Preserve 64-bit identifiers exactly and TAI midpoint
+times as TAI. Flatten astrometry across object IDs; distinguish repeated
+stationary sources using measurements and covariance, rather than group
+identity alone. A HATS snapshot organized by DiaObject is not
+necessarily a complete PPDB export. No live PPDB observations were
+retrieved and replay/test fixtures are not treated as survey detections.
+This is a schema/method correction, not a null in the sky.
+
+\section{Necessary optical association
+condition}\label{necessary-optical-association-condition}
+
+S15 reports the two positions in \texttt{data/optical\_pair.csv}: an
+earlier Twin and a later Alpha-1, with exact later DECam filename
+\texttt{c4d\_\allowbreak{}181113\_\allowbreak{}054246\_\allowbreak{}ooi\_\allowbreak{}r\_\allowbreak{}v1.fits.fz} and reported extension
+19. The positions and dates were re-read from the public report, not
+independently measured. First time of day is unspecified. Use
+heliocentric Earth positions at the reported MJDs from Swiss Ephemeris
+Moshier, true J2000 equatorial vectors, TT≈UTC+69 s. Let P be
+orthonormal east/north projection at the earlier direction u1, q=P u2
+and B=P(E2−E1). If one bound body stays at r≥r\_min, its displacement
+projected on that tangent plane is B+ρ2 q, where ρ2≥r\_min−1.02 AU. The
+norm must not exceed k sqrt(2/r\_min) Δt AU, k=.01720209895. The minimum
+over ρ2 is at \texttt{max(r\_min−1.02,\ −B·q/\textbar{}q\textbar{}²)}.
+This is a necessary, not sufficient, condition; no orbit fit or sky
+search is required.
+
+Reproduced at Δt=63.238 d: B=(.80609175,.47309483) AU and
+q=(64.3101,−114.2334) arcsec. At r\_min=100, 200, 400, 800 AU the required
+displacement / maximum bound displacement is 6.08,8.65,12.53,19.41. Even
+unconstrained positive ρ2 yields minimum .934516 AU; changing the
+earlier epoch by ±1 day gives minima .944244/.924554 AU versus caps
+.156275/.151409 AU at 100 AU. The two reported positions cannot
+plausibly be linked as a body remaining bound and beyond 100 AU over
+this interval, under these geometric assumptions. Approximate geocenter,
+light-time and station corrections are omitted and small compared with
+this margin. This is not a veto on either isolated source, not a
+measured candidate orbit, and not an exclusion of any other planetary
+population.
+
+\section{Asiago film footprint
+correction}\label{asiago-film-footprint-correction}
+
+The archival record S13 lists films ASI040-000057 and -000060 at catalog
+target RA 68.9750°, Dec +16.5078°, dated 1958-11-14 and 1958-12-08.
+Earlier nominal full width 6.9° treated as an inscribed 3.45° circle
+overstates the field for this camera: official S11 describes 10-cm
+circular films. At nominal 1 m focal length (206 arcsec/mm scale),
+geometric radius atan(0.05/1)=2.8624°. Prior literature excerpts S12
+suggest an approximately 5° usable circle. The exact historical plate
+scans and depths remain unavailable, and target coordinates may differ
+from plate centers. Use 2.5° as a nominal scenario only.
+
+The input anchor pair S14 comprises low-quality reported transient
+candidates (not established sources), with the explicitly assumed model
+timestamps in \texttt{plate\_anchors.csv}. Reproduce the prior finite
+grid: heliocentric initial radius 200--230.5 AU in .5 steps, 41
+geocentric range-rate fractions −1 to +1 times local solar escape speed,
+five second-direction tangent perturbations (0 or ±45 arcsec on one
+axis). Solve positive ray-sphere intersection, construct second
+position, three velocity shooting corrections with ≤2-day
+velocity-Verlet steps, bound-energy test; propagate with ≤20-day steps
+to noon UTC on each plate date and measure separation from the catalog
+target. Inputs and implementation in
+\texttt{analysis/plate\_\allowbreak{}geometry.py}. Recovered 12,710 trials, 1,956
+bound nodes (299 with unperturbed second direction). The earlier 1,957
+count is superseded by this reproduced grid; the difference of one is an
+implementation variation, not observation uncertainty.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Nominal radius & 1958-11-14 & 1958-12-08 & Both \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2.0° & 0 & 0 & 0 \\
+2.5° & 528 & 755 & 528 \\
+2.85° & 1, 752 & 1,956 & 1, 752 \\
+2.8624° & 1, 787 & 1,956 & 1, 787 \\
+3.45° & 1,956 & 1,956 & 1,956 \\
+\end{longtable}\endgroup
+
+At 2.5° the counts for unperturbed tracks are 212 and 299, jointly 212.
+This is a non-probabilistic sampled geometry correction, not an orbit
+posterior, calibrated uncertainty ellipse or measured coverage. No new
+source measurement is asserted. The exact scan, WCS, local noise,
+photometric sensitivity and exposure times would be necessary to
+interpret absence. The older plate metadata and literature excerpts were
+not independently reopened successfully during this extraction; the
+official film specification was checked, and the numerical grid
+reproduced exactly.
+
+\section{DECam: simultaneous detections disprove one apparent
+moving-source
+linkage}\label{decam-simultaneous-detections-disprove-one-apparent-moving-source-linkage}
+
+\textbf{Original data:} Melissa Graham,
+\href{https://github.com/MelissaGraham/decam_ddf_tools/tree/v2.0/extragalactic_fields/source_detection_summary_files}{decam\_\allowbreak{}ddf\_\allowbreak{}tools
+v2.0}, public COSMOS difference-detection summary. The exact public
+files are
+\href{https://github.com/MelissaGraham/decam_ddf_tools/blob/v2.0/extragalactic_fields/source_detection_summary_files/candidate_objects.dat}{candidate\_\allowbreak{}objects.dat},
+Git blob \texttt{\seqsplit{a73e5654d0268dc3b589b37d88fafefa8f5b5ac2}}, and
+\href{https://github.com/MelissaGraham/decam_ddf_tools/blob/v2.0/extragalactic_fields/source_detection_summary_files/exposures.dat}{exposures.dat},
+Git blob \texttt{\seqsplit{942d2d976eb78c02fcadbfb34ba7f2013cb629c1}}. Both hashes
+and the individual rows were checked again. Git blob SHA-1 includes the
+Git object header, not just the file bytes.
+
+\texttt{decam\_detections.csv} (observational-controls archive) includes
+10 historical fit-input detections across the three proposed groups and
+six separate detections from two withheld exposures.
+\texttt{source\_line} is the one-based line number in the original file.
+Coordinates are reported degrees; MJD and filter are as supplied by the
+catalog. Magnitudes and their quoted errors, real/bogus scores, object
+and exposure identifiers are kept as published; no astrometric
+covariance is supplied. \texttt{decam\_exposures.csv} gives the two
+corresponding exposure records, filename bases, mean limiting magnitudes
+and mean seeing (the last two are exposure summaries, not locally
+measured sensitivities or positional errors).
+
+The proposed linkage joined the three distinct catalog groups at mean
+MJD 59310.07878025, 59322.07395995, 59349.01701863. The original
+finite-distance fit was a retrospective short-arc diagnostic; it is
+\textbf{not} replayed or claimed as an orbit here. The surviving
+scientific test is the direct simultaneous-source veto. In each withheld
+exposure all three groups are separately recorded at the same catalog
+exposure MJD:
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.29}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.23}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.25}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.13}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Exp.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Filename base
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+MJD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pair separations (arcsec; ypm--krx, ypm--iug, krx--iug)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean seeing
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+31 & c4d\_210319\_024717\_ori & 59292.11617054 & 63.3946, 144.2870,
+82.2298 & 1.428 arcsec \\
+1444 & c4d\_210607\_231829\_ori & 59372.97117404 & 63.4652, 144.3799,
+82.2711 & 0.972 arcsec \\
+\end{longtable}\endgroup
+
+Great-circle separations use \texttt{atan2(norm(cross(u,v)),\ dot(u,v))}
+for unit directions. Even the closest pair is separated by over 44 times
+the mean seeing on exposure 31 and over 65 times on exposure 1444. These
+are distinct detections in a single exposure, not multiple views of a
+single resolved planetary position. This veto rejects the proposed
+one-body association; it does not establish whether individual
+detections are stationary astrophysical sources or subtraction
+artifacts, or exclude an unrelated blended moving object.
+
+The complete previously selected slice (one-based lines 5001--10000,
+re-read in this audit) contains 23, 59, 124 rows for DC21ypm, DC21krx,
+DC21iug, respectively, on 12, 22, 28 night groups using
+\texttt{floor(MJD−0.5)}. All three appear in 18 common exposures: 31,
+336, 365, 384, 413, 442, 451, 461, 490, 547, 741, 759, 842, 851, 866,
+890, 964, 1444. Exposure 31 precedes and 1444 follows the three
+originally selected fit nights. These are independent \emph{exposures}
+withheld from the fit, not an independent telescope or a blinded survey.
+The upstream catalog was selected on at least ten detections and mean
+real/bogus score \textgreater=0.4, so it is not an unfiltered survey or
+a representative false-link-rate experiment. No absence of a source is
+used as evidence.
+
+\subsection{Withheld positive
+detections}\label{withheld-positive-detections}
+
+All six detections are in the r band. Magnitude uncertainties are the
+published photometric errors, not positional errors.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.16}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.15}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.21}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.17}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Exp.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Object ID
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+RA (deg)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Dec (deg)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Magnitude ± error
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+31 & DC21ypm & 42318 & 148.72481977709 & 1.17905521646 & 22.777 ±
+0.117 \\
+31 & DC21krx & 42579 & 148.71012615024 & 1.18876542488 & 22.285 ±
+0.074 \\
+31 & DC21iug & 42683 & 148.69517937171 & 1.20604058615 & 21.924 ±
+0.054 \\
+1444 & DC21ypm & 3122382 & 148.72481760480 & 1.17903143872 & 22.146 ±
+0.070 \\
+1444 & DC21krx & 3122422 & 148.71010616992 & 1.18875024054 & 21.708 ±
+0.046 \\
+1444 & DC21iug & 3122533 & 148.69518060900 & 1.20605885885 & 22.292 ±
+0.080 \\
+\end{longtable}\endgroup
+
+\section{2002 TC302: independent occultation sites as holdouts and
+negative
+controls}\label{tc302-independent-occultation-sites-as-holdouts-and-negative-controls}
+
+\textbf{Original data:} Ortiz et al.~(2020), \emph{The large
+trans-Neptunian object 2002 TC302 from combined stellar occultation,
+photometry, and astrometry data}, A\&A 639 A134,
+\href{https://doi.org/10.1051/0004-6361/202038046}{DOI
+10.1051/0004-6361/202038046},
+\href{https://openaccess.inaf.it/bitstream/20.500.12386/36024/1/aa38046-20.pdf}{institutional
+full text}. Table 1 supplies the star direction and reported relative
+speed; Tables 2 and 3 supply site locations, exposure/cycle times,
+ingress/egress, quoted timing uncertainties and normalized-light-curve
+RMS for positives. Tables 2 and 3 were visually checked against the
+paper during the final audit. The data describe the 2018-01-28 event,
+not a search for an unknown planet. Table 1 gives Gaia DR2 ID
+130957817758443648, RA 02:21:49.3853105797, Dec +28:24:13.439342645
+(J2000), speed 4.77 km/s. The abstract lists a different Gaia ID; use
+the explicitly tabulated coordinates, not the conflicting identifier.
+
+\texttt{occultation\_sites.csv} (observational-controls archive)
+contains 12 positive chords and four sites the authors report as near
+misses. All ingress/egress times are seconds after 2018-01-28 21:52:00
+UTC. Blank entries mean no positive timing measurement or no RMS
+supplied in the table, not zero uncertainty. Site positions are
+geographic east longitude and north latitude. Positive-event photometry
+is represented only by the published timing reductions and
+normalized-flux RMS; no raw light curve or recalibration is included.
+The near misses are actual independent observing-site outcomes, not
+simulated points. We test consistency with their published near-miss
+classifications, not their detection thresholds or an independently
+verified sensitivity bound.
+
+\textbf{Method:} project zero-height WGS84 station vectors into the
+tangent plane of the star using an approximate Greenwich mean sidereal
+angle, then fit a translating ellipse with seven free parameters (two
+center offsets, two velocity components, semiaxes, rotation). Use eight
+positive sites for training, four others for holdout, and do not fit the
+four near-miss sites. The residual in km is
+\texttt{(sqrt((x\textquotesingle{}/a)\^{}2+(y\textquotesingle{}/b)\^{}2)−1)*sqrt(a*b)},
+divided in the fit by \texttt{sqrt(5\^{}2+(4.77*sigma\_t)\^{}2)}; the 5
+km floor is an illustrative model choice, not measured calibration
+uncertainty. The coordinate origin is the mean of all positive endpoints
+solely to translate numerical coordinates; free center parameters absorb
+translation. Holdout residuals do not enter the objective. The optimizer
+and coordinate system are approximate and the retrospective choice of
+site split is not blinded. UTC substitutes for UT1, and precession,
+nutation, elevation, polar motion, detailed ephemerides, stellar proper
+motion and shadow curvature are neglected. Predicted ingress/egress
+roots are bracketed on a one-second grid over −200 to +500 s relative to
+the reference time. The reported minimum radial residuals are sampled
+geometry diagnostics, not confidence bounds or physical limb-distance
+uncertainties.
+
+\textbf{Rerun:} semiaxes 239.199 and 269.389 km; velocity 3.23974 east,
+−3.75408 north km/s, speed 4.95873 km/s. Training endpoint RMS 7.990 km
+(1.780 s); held-out endpoint RMS 30.130 km (6.577 s). The predicted
+number of crossings is zero for all four published near misses; sampled
+minimum radial residuals for Di Giacomo, Agerola, Sabadell, San Esteve
+are +36.782, +37.084, +38.686, +50.216 km, respectively. Positive-site
+timing predictions and residuals are included in \texttt{results.json}.
+The model's rough dimensions agree approximately with the source paper;
+it is not a superior ellipse solution. Timing residuals materially
+exceed some quoted errors. This is a reusable example of why formal
+measurement uncertainty alone does not calibrate an independent
+predictive check, even when geometric classifications are correct. It is
+not a new physical characterization or an occultation completeness
+claim.
+
+\subsection{Held-out timing residuals}\label{held-out-timing-residuals}
+
+Observed minus predicted seconds, from the supplied numerical replay.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Site & Ingress residual (s) & Egress residual (s) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tavolaia & 7.363 & 7.391 \\
+Cote d Azur & 4.525 & 5.916 \\
+Biot & 8.287 & 4.656 \\
+Vinon sur Verdon & 8.681 & 4.006 \\
+\end{longtable}\endgroup
+
+\section{Conclusions and data
+availability}\label{conclusions-and-data-availability}
+
+The DECam association is rejected by positive simultaneous detections,
+whereas the SPHEREx pair is consistent with chance and lacks native
+exposure-level calibration. The occultation holdouts show that correct
+near-miss classification does not guarantee accurate timing predictions.
+The optical geometry veto and historical-film footprint are conditional
+model tests, not image-level exclusions. No new survey was conducted.
+Extract \texttt{follow-up-data.zip} and run
+\texttt{python\ analysis/reproduce.py} and
+\texttt{python\ analysis/plate\_\allowbreak{}geometry.py}; extract
+\texttt{observational-\allowbreak{}controls.zip} and run
+\texttt{python\ reproduce.py}. These offline calculations were rerun for
+this manuscript. The optional cached-frame replay requires the pinned
+public binaries and was not rerun in this transfer; the recorded prior
+replay and its exact hashes are preserved. No raw native images are
+included. The historical E016 example is omitted because it was not
+independently replayed.
+
+\section{References and source
+provenance}\label{references-and-source-provenance}
+
+The following identifiers retain the source numbering used in the text.
+The pinned SkyShift commit is
+\texttt{\seqsplit{2335d6089de23d2e9b15df13d7e1b8a4e03eacbf}}. Git blob identifiers
+are not ordinary file checksums.
+
+\begin{itemize}
+\item
+  \textbf{S1.}
+  \href{https://github.com/Nsa-2026/skyshift/blob/2335d6089de23d2e9b15df13d7e1b8a4e03eacbf/scripts/validate/data/distant_hunt.json}{SkyShift
+  older distant-hunt diagnostic}.
+  \texttt{\seqsplit{624f6e8047a399d92d3dd13048aaa95e9c2c818d}}. Read again at
+  pinned commit; pair, flux medians, source SNR, drift and all 50
+  control counts checked.
+\item
+  \textbf{S2.}
+  \href{https://github.com/Nsa-2026/skyshift/blob/2335d6089de23d2e9b15df13d7e1b8a4e03eacbf/web/public/data/distant.json}{SkyShift
+  later public report}.
+  \texttt{\seqsplit{fd1d5d0ed40e40a8df857266a96ea05537db4be5}}. Read again at
+  pinned commit; source IDs, dates, pair score, revised ratio and all 50
+  control counts checked.
+\item
+  \textbf{S3.}
+  \href{https://github.com/Nsa-2026/skyshift/blob/2335d6089de23d2e9b15df13d7e1b8a4e03eacbf/scripts/science/data/solar_spectrum.csv}{SkyShift
+  solar spectrum}. \texttt{\seqsplit{454b6dc2b8a74208dca2171d38feade57936fafc}}.
+  Re-read table; CALSPEC \texttt{sun\_mod\_001}, rebinned and normalized
+  by upstream project. Extrema extracted, not a new solar spectrum.
+\item
+  \textbf{S4.}
+  \href{https://github.com/Nsa-2026/skyshift/blob/2335d6089de23d2e9b15df13d7e1b8a4e03eacbf/pipeline/src/skyshift_pipeline/orphans.py}{SkyShift
+  orphan-pair pipeline},
+  \href{https://github.com/Nsa-2026/skyshift/blob/2335d6089de23d2e9b15df13d7e1b8a4e03eacbf/contracts/api.md}{API
+  contract}. Source code and contract examined; API contract blob
+  \texttt{\seqsplit{fdc96c383bf5a09a36b3752b1d5c38a1407fa4da}}. No assertion that
+  every older diagnostic was produced by this exact code revision.
+\item
+  \textbf{S5.}
+  \href{https://github.com/Nsa-2026/skyshift/blob/2335d6089de23d2e9b15df13d7e1b8a4e03eacbf/web/public/data/cand/hunt-665180071278-87799171/frames.json}{D044
+  cached image manifest}.
+  \texttt{\seqsplit{774c4f83befd2b222d5efa825522304b88e1532a}}. All four associated
+  76,050-byte frame binaries were re-read from the same pinned commit
+  and aperture results independently recalculated for this extraction.
+  Binary paths and hashes in \texttt{data/apertures.csv} and
+  \texttt{data/exposure\_\allowbreak{}mapping.csv}.
+\item
+  \textbf{S6.}
+  \href{https://github.com/Nsa-2026/skyshift/blob/2335d6089de23d2e9b15df13d7e1b8a4e03eacbf/web/public/data/cand/hunt-665180071278-87799171/object.json}{D044
+  observation-derived spectrum}.
+  \texttt{\seqsplit{b1abfb16b5cb1553cbac1efbefb5141b9f425d1c}}. The ten selected
+  signed flux/error/time rows checked against pinned original.
+\item
+  \textbf{S7.}
+  \href{https://github.com/Nsa-2026/skyshift/blob/2335d6089de23d2e9b15df13d7e1b8a4e03eacbf/web/public/data/suspects.json}{SkyShift
+  published suspects table}. Prior record identifies
+  \texttt{\seqsplit{897c902147430170483ff4f074b479f3070d24eb}}; not needed for the
+  quantitative D044 replay.
+\item
+  \textbf{S8.}
+  \href{https://irsa.ipac.caltech.edu/onlinehelp/spherex/spherex/overview.html}{NASA/IPAC
+  SPHEREx Data Explorer},
+  \href{https://irsa.ipac.caltech.edu/spherex-archive-documentation/spherex-data-releases/}{archive
+  releases}, \href{https://doi.org/10.26131/IRSA678}{DR1},
+  \href{https://doi.org/10.26131/IRSA662}{QR3}. Official band limits and
+  paired focal-plane geometry checked in current documentation. DR1/QR3
+  are calibrated image products; cached third-party frames are not
+  native FITS.
+\item
+  \textbf{S9.} Fortney et al.~(2016),
+  \href{https://doi.org/10.3847/2041-8205/824/2/L25}{The Hunt for Planet
+  Nine: Atmosphere, Spectra, Evolution, and Detectability},
+  \href{https://arxiv.org/abs/1604.07424}{preprint}. Abstract checked:
+  near-IR thermal spectra can differ greatly from a cold blackbody.
+\item
+  \textbf{S10.} Vera C. Rubin Observatory
+  \href{https://sdm-schemas.lsst.io/ppdb.html}{PPDB},
+  \href{https://sdm-schemas.lsst.io/dp1.html}{DP1},
+  \href{https://www.rubin.community/t/prompt-processing-database-ppdb-in-hats-format-readable-with-lsdb/13034}{HATS
+  snapshot discussion}. Official PPDB and DP1 definitions verified,
+  schema timestamp 2026-12-07. HATS completeness limitation from prior
+  reading; no live row retrieval.
+\item
+  \textbf{S11.} INAF--Osservatorio Astronomico di Padova
+  \href{https://www.oapd.inaf.it/sede-di-asiago/telescopes-and-instrumentations/publications-and-archives/photographic-archive}{photographic
+  archive} and
+  \href{https://www.oapd.inaf.it/sede-di-asiago/telescopes-and-instrumentations/publications-and-archives/photographic-archive/plates-digitisation}{digitisation}.
+  Official 10-cm circular film specification checked.
+\item
+  \textbf{S12.}
+  \href{https://www.aanda.org/articles/aa/pdf/2017/06/aa30314-16.pdf\#page=2}{Asiago
+  2017 archival analysis, section 2.1},
+  \href{https://www.aanda.org/articles/aa/pdf/2001/17/aa1105.pdf\#page=1}{2001
+  archival analysis}. Prior indexed excerpts described usable 5-degree
+  circle, typical B\textasciitilde17.8 and catalog-center caution. Full
+  articles not reopened in final extraction. The 2.5-degree scenario is
+  explicitly nominal, not measured plate depth or footprint.
+\item
+  \textbf{S13.}
+  \href{https://devops.majbase.com/wfpdb/archive/ASI040}{WFPDB archive
+  ASI040},
+  \href{https://devops.majbase.com/wfpdb/plate/ASI040-000057}{ASI040-000057},
+  \href{https://devops.majbase.com/wfpdb/plate/ASI040-000060}{ASI040-000060},
+  \href{https://github.com/Khan-Tzar/wfpdb-explorer}{mirror
+  implementation}. Prior recorded metadata transcribed in
+  \texttt{plates.csv}; direct plate pages not accessible in final
+  extraction. No scan, exact exposure duration, WCS or verified
+  pointing.
+\item
+  \textbf{S14.}
+  \href{https://github.com/dca-doherty/VASCO-ML/blob/main/data/SUPERVIKTIG_HELAVASCO_validated_v4.csv}{VASCO-ML
+  public candidate table}. Recorded blob
+  \texttt{\seqsplit{008425c3314d5eccaf50c59c6e1fd302183f46aa}}; one-based file
+  lines 107251 and 105180. Dates/coordinates recovered from previously
+  read indexed research records, not verified physical detections.
+  \texttt{plate\_anchors.csv} records assumptions explicitly. Not Solano
+  et al.'s distinct catalog.
+\item
+  \textbf{S15.}
+  \href{https://github.com/jspittman/Planet-9/blob/main/README.md}{jspittman/Planet-9,
+  candidate report}. README blob
+  \texttt{\seqsplit{da29f497e38d7bde012cf8b0b70e34186804036d}}, coordinate and date
+  text checked again. Reported positions only; no endorsement of
+  discovery or survey claims.
+\item
+  \textbf{S16.} Stetzler et al.~(2025),
+  \href{https://doi.org/10.3847/1538-3881/ae0e1a}{paper};
+  \href{https://github.com/stevenstetzler/find-asteroids/blob/main/docs/notebooks/catalog.ecsv}{example
+  catalog},
+  \href{https://github.com/stevenstetzler/find-asteroids/blob/main/docs/notebooks/psfs.ecsv}{PSF
+  table},
+  \href{https://github.com/stevenstetzler/find-asteroids/blob/main/docs/notebooks/search.ipynb}{search
+  notebook}. Catalog blob
+  \texttt{\seqsplit{6126665ecd4003d8f85d671d706d7cf8ece323c2}}, PSF blob
+  \texttt{\seqsplit{c75b283bdf61e3ce29d9723db8f0b66dac10c59c}}, notebook blob
+  \texttt{\seqsplit{f5de5218d09f19527e25cc3b9b02ec78c0756e90}}. Catalog and PSF
+  headers/excerpts checked. E016 historical diagnostic not fully
+  replayed; injection provenance and calibrated flux units unresolved.
+\item
+  \textbf{S17.}
+  \href{https://github.com/ShivenKhurana1/skydiff/tree/main/data/tiles}{SkyDiff
+  exposure metadata index and tiles}. Earlier record: index
+  \texttt{\seqsplit{35c093eb2ab7cc886aaadbde93cc1980e3a7c451}}; \texttt{21\_23.bin}
+  \texttt{\seqsplit{a42cdf1bb46011a293cac485bb2903534627b4f3}}, \texttt{21\_24.bin}
+  \texttt{\seqsplit{52fe1c4b1f191ee8d1f25baf20d01ecfabd28d2e}}, \texttt{22\_22.bin}
+  \texttt{\seqsplit{8ff90872d7bbef970449d717d1c28739e851f656}}, \texttt{22\_23.bin}
+  \texttt{\seqsplit{2b3fb987f80dd3e9ad56abe86dd8340aaaaf236a}}. D042 follow-up
+  identifier is prior metadata, not checked native data.
+\item
+  \textbf{S18.} \href{https://github.com/cosmosgeek0/PlanetX}{Existing
+  PlanetX infrared package},
+  \href{https://raw.githubusercontent.com/cosmosgeek0/PlanetX/main/infrared-research.zip}{ZIP}.
+  Public README read again (blob
+  \texttt{\seqsplit{3c7ba798a83f095b9fed2114e51603325bb3045c}}). Two manuscripts:
+  \texttt{01\_\allowbreak{}candidate\_\allowbreak{}reconstruction.md},
+  \texttt{02\_\allowbreak{}motion\_\allowbreak{}aware\_\allowbreak{}search.md}. New note is not a replacement
+  or repetition; unable to retrieve ZIP bytes in local runtime.
+\item
+  Graham, M. \emph{decam\_ddf\_tools}, v2.0.
+  \href{https://github.com/MelissaGraham/decam_ddf_tools/tree/v2.0/extragalactic_fields/source_detection_summary_files}{Public
+  COSMOS source and exposure tables}.
+\item
+  Ortiz et al.~(2020). The large trans-Neptunian object 2002 TC302 from
+  combined stellar occultation, photometry, and astrometry data. A\&A
+  639 A134. \href{https://doi.org/10.1051/0004-6361/202038046}{DOI}.
+\end{itemize}
+
+\end{document}

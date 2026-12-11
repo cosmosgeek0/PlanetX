@@ -1,0 +1,841 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Far-infrared candidate reconstruction and motion-aware searches for distant Solar System bodies},
+  pdfauthor={Correspondence: admin@cosmosgeek.org · b321014@iiit-bh.ac.in},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Far-infrared candidate reconstruction and motion-aware searches
+for distant Solar System bodies}
+\author{Correspondence: admin@cosmosgeek.org · b321014@iiit-bh.ac.in}
+\date{11 December 2026}
+
+\usepackage{seqsplit}\usepackage{xurl}\setlength{\emergencystretch}{3em}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+We reconstruct published IRAS/AKARI source associations and quantify
+motion-dependent selection using existing infrared and submillimeter
+observations. For the reported F02211−4844/J0220440−491247 pair,
+independent endpoint distances of 200--800 AU and daily effective IRAS
+epochs yield a heliocentric longitude difference of −1.135° to −0.263°,
+inconsistent with a prograde short arc under the stated assumptions. A
+separate IRAS response calculation places the gray-blackbody 100/60 µm
+ratio threshold of three at 37.15 K. In a bounded Herschel field, five
+apparent reflex links occur among 216 comparisons, with zero to four
+links in displaced controls; five of eight endpoints have older
+millimeter counterparts within 5 arcsec. Using 23 actual JCMT visit
+dates and noise summaries, simulated circular tracks retain only
+6.4--10.5\% of flux in stationary stacks. Ideal aligned dual-band
+GASTON-GP significance is 10.3--18.4 at 200 AU for a 1.3-Earth-radius,
+30--50 K model, but below five at 400--800 AU. These are conditional
+calculations, not native-map detections or calibrated completeness
+estimates. No planet is independently confirmed.
+\end{abstract}
+
+\textbf{Disclosure.} Research, numerical analysis, source extraction and
+manuscript preparation involved ChatGPT. This is an AI-assisted
+technical research note, not peer reviewed. Original observations are
+credited to their respective authors and archives; no third-party
+license is asserted.
+
+\section{Scope and evidence
+standards}\label{scope-and-evidence-standards}
+
+The label Planet Nine refers here to the proposed distant prograde
+perturber of trans-Neptunian objects. PX2 denotes a narrower working
+search hypothesis with inclination ≤15° and illustrative distance
+200--800 AU. These are search models, not established objects. The
+chosen 1.3-Earth-radius thermal model is a sensitivity example, not a
+measured radius or a unique prediction. The original literature
+sometimes tests more massive, warmer planets, so failure of a smaller,
+colder model to meet a cut is not necessarily a flaw in a search
+designed for another population.
+
+The investigation distinguishes (i) real published numerical
+measurements, (ii) real pointing or instrument metadata, (iii)
+model-derived positions, colors and selection estimates, and (iv)
+inaccessible data. A published catalogue centroid can combine many
+exposures; an observation pointing is not a detection. A missing HTTP
+response is not an astronomical nondetection. A two-point orbit fit is
+not independent confirmation. All numerical results identified below as
+rerun can be reproduced with \texttt{analysis/reproduce.py} in the
+accompanying infrared-research archive. Historical computations not
+regenerated are explicitly labeled.
+
+\section{Candidate astrometry and
+photometry}\label{candidate-astrometry-and-photometry}
+
+\subsection{Inputs}\label{inputs}
+
+The Phan et al.~(2025) and Chen et al.~(2025) source rows are
+transcribed in \texttt{data/candidates.csv}. These are published, not
+newly extracted detector data.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.22}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.13}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.14}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.21}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+RA (deg)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Dec (deg)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observational timing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Published flux densities (Jy)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+F02211−4844 & 35.74075 & −48.51250 & IRAS 1983-06-26 to 1983-09-01;
+effective centroid time unknown & 0.24 at 60 µm; 0.52 at 100 µm \\
+J0220440−491247 & 35.18379 & −49.21350 & AKARI 2006-12-26, 15:59:18.072
+and 17:38:34.553 UTC & 0.09 at 65 µm; 0.27 at 90 µm \\
+J0250422−150114 & 42.676 & −15.021 & AKARI 2007-07-28, 12:32:21.522 and
+14:11:48.346 UTC & 0.61 and 1.62 at 90 µm \\
+J0301112−164240 & 45.297 & −16.711 & AKARI 2006-07-30; individual times
+not recovered & 1.27 and 0.51 at 90 µm \\
+\end{longtable}\endgroup
+
+The Chen catalogue ellipses have reported axes 3.5 × 2.3 arcsec, with
+position angles 340.3° and 340.7°, respectively. They are not
+exposure-specific covariances. Individual IRAS and AKARI flux errors and
+scan-specific centroids are missing. The 65 µm Phan measurement is
+explicitly unreliable. No significance is assigned to the resulting
+colors or flux changes without an error model.
+
+\subsection{Heliocentric direction
+test}\label{heliocentric-direction-test}
+
+Let \(\mathbf{u}\) be a unit J2000 equatorial source direction,
+\(\mathbf{E}\) an observer's heliocentric vector (AU), and r the assumed
+heliocentric endpoint distance. Intersect the positive line of sight
+with the heliocentric sphere:
+
+\[\rho=-\mathbf E\cdot\mathbf u+\sqrt{(\mathbf E\cdot\mathbf u)^2+r^2-|\mathbf E|^2},\qquad \mathbf x=\mathbf E+\rho\mathbf u.\]
+
+Rotate \(\mathbf{x}\) into the ecliptic frame. Its longitude is λ. The
+sign of the z component of angular momentum equals the sign of
+instantaneous longitude motion except at the pole. Under an unwrapped
+short arc with no complete revolution and a fixed two-body orbit plane,
+the sign of the observed heliocentric longitude difference therefore
+supplies a necessary directional condition. It does not determine the
+full orbit.
+
+The rerun uses daily noon UTC IRAS effective epochs spanning 1983-06-26
+through 1983-09-01, a single published AKARI time on 2006-12-26,
+independent r values 200--800 AU in 2 AU steps, and analytical Swiss
+Ephemeris/Moshier Earth heliocentric positions in J2000. These are
+geocentric substitutes, not spacecraft positions. The sampled IRAS
+longitude range is 5.51765--5.99495° and the AKARI range
+4.86005--5.25447°. Their independent endpoint difference is −1.13490 to
+−0.26318°. A synthetic prograde 500 AU control recovers +0.70000°,
+validating the sign convention. The smallest negative margin is about
+947 arcsec.
+
+\textbf{Interpretation:} the pair is inconsistent with the prograde
+distant short-arc model over the tested domain. This is not an
+all-orbits impossibility proof: assumptions include a correctly
+associated pair, correct catalogue coordinate frames, no full
+revolution, and the stated endpoint distances. A highly eccentric orbit
+passing near the Sun or a different distance domain is not excluded by
+the screen alone. An exact covariance treatment requires native
+astrometry.
+
+\subsection{Chen candidates and seasonal
+coverage}\label{chen-candidates-and-seasonal-coverage}
+
+The two Chen positions lie at ecliptic latitudes −29.881° and −32.317°.
+Both fail the illustrative low-inclination PX2 latitude gate, allowing
+for the small annual reflex offset at these distances. They need not
+fail a broader inclined-planet hypothesis individually.
+
+Their great-circle separation is 3.03507° over 363 days. For an object
+remaining at radius ≥200 AU, the escape-speed ceiling is approximately
+\(k\sqrt{2/r}\) AU/day, with \(k=0.01720209895\) AU\^{}(3/2)/day. Adding
+the calculated Earth baseline to the conservative traveled distance and
+dividing by a minimum observer distance of 199 AU gives an angular upper
+envelope of approximately 0.19080°. Therefore the two reported
+candidates cannot be one object in that stated distant bound class. They
+were not assumed to be the same object by the original authors.
+
+Chen Fig. 6 gives six actual UTC scan labels, included in
+\texttt{data/chen\_\allowbreak{}scan\_\allowbreak{}times.csv}. For J0250422−150114 the first July
+detection to first January scan is separated by about 184.06 days. With
+tangent east/north basis \textbf{e}, \textbf{n}, the first-order
+fixed-heliocentric reflex is
+\(206264.806 [(\mathbf E_{July}-\mathbf E_{Jan})\cdot\mathbf e,(\mathbf E_{July}-\mathbf E_{Jan})\cdot\mathbf n]/r\)
+arcsec. The following values are rerun results, not measured centroid
+shifts.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+r (AU)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+East (arcsec)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+North (arcsec)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Reflex magnitude (arcsec)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Illustrative bound drift allowance (arcsec)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+200 & −1941.49 & −696.26 & 2062.56 & 330.67 \\
+300 & −1294.33 & −464.18 & 1375.04 & 179.24 \\
+400 & −970.74 & −348.13 & 1031.28 & 116.18 \\
+500 & −776.60 & −278.51 & 825.02 & 83.02 \\
+800 & −485.37 & −174.07 & 515.64 & 40.95 \\
+\end{longtable}\endgroup
+
+The allowance uses an approximate escape-speed model at nearly constant
+distance; it is not a rigorous arbitrary-orbit envelope. At 200 AU the
+model's minimum separation is about 1732 arcsec, exceeding the 1273
+arcsec half-diagonal of the published 30 arcmin square. A
+stationary-position absence in that figure does not test the 200 AU
+scenario. At 800 AU the position can fall in the square, but whether it
+lies in an actual valid scan strip depends on the original WCS and
+masks. The historical manual strip inspection suggested a possible
+intersection with one January strip, conditional on image orientation.
+No counterpart was measured. The two July detections are separated by
+99.447 min, with model reflex of 0.601 arcsec at 200 AU and 0.150 arcsec
+at 800 AU. The observed flux ratio is 2.656; changes in distance alone
+cannot plausibly explain it, but noise, variable response, confusion and
+source variability remain. No formal rejection is derived from the flux
+ratio.
+
+\section{Candidate-specific archive retrieval
+targets}\label{candidate-specific-archive-retrieval-targets}
+
+\subsection{IRAS historical pointing
+records}\label{iras-historical-pointing-records}
+
+NASA PDS \texttt{SCAN.TAB} provides real pointing records, with SOP/OBS,
+native start/stop seconds since 1981-01-01 UTC, scan elongation, clock
+angle and rate. A035 recovered selected rows in a bounded subset of a
+5749-record table. It did not ingest every row or obtain native
+candidate photometry. For F02211−4844, an approximate B1950 conversion
+and scan-clock calculation identifies the following nominal crossings
+(derived, not directly observed times):
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+SOP/OBS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Predicted UTC 1983-06-26
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Signed cross-track distance (arcmin)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+303.31 & 14:39:54 & −19.060 \\
+303.38 & 16:22:44 & −6.778 \\
+304.05 & 18:05:30 & +5.512 \\
+304.10 & 19:48:18 & +17.827 \\
+304.15 & 21:31:07 & +30.092 \\
+\end{longtable}\endgroup
+
+Using the instrument focal-plane mask geometry, The pointing
+reconstruction derived five possible detector interceptions in each of
+the middle scans. The useful nominal 60 µm targets are 303.38 detectors
+13/32 and 304.05 detector 37; the nominal 100 µm targets with larger
+edge margin include detectors 56/61. All ten derived detector targets,
+including less robust near-edge cases, are in
+\texttt{data/iras\_\allowbreak{}detector\_\allowbreak{}targets.csv}. Native scan table values and
+derived crossing fields are separated in
+\texttt{data/iras\_\allowbreak{}scan\_\allowbreak{}targets.csv}. These computations used
+approximate frame conversion, mean scan rate and evolving solar
+longitude. Detector masks, pointing history, response and flags must be
+independently verified. A nominal crossing is not evidence of a source.
+
+\subsection{Previously published historical
+pairs}\label{previously-published-historical-pairs}
+
+Five pairs digitized from Sedgwick \& Serjeant's figures are included in
+\texttt{data/sedgwick\_pairs.csv}. With a shared J2000 assumption their
+apparent separations are 18.88--24.02 arcmin. Four lie outside the
+preferred 15° PX2 latitude region. The remaining pair \#98 is near the
+ecliptic. These objects were already rejected in the source paper; this
+is a conditional independent geometry check, not newly discovered
+candidates. Rowan-Robinson's high-latitude surviving IRAS triplet
+likewise does not fit the narrow PX2 gate. Its 75 reported SCANPI
+entries produce 10/18 above 2.5 at author-selected trajectory positions
+versus 9/57 at other trial positions (rerun from
+\texttt{rowan\_scan\_counts.csv}). Since the trial trajectory was
+selected on these data, neither the ratio nor its odds ratio constitutes
+independent evidence or a calibrated false-alarm rate.
+
+\section{Cold-spectrum selection in IRAS and
+AKARI}\label{cold-spectrum-selection-in-iras-and-akari}
+
+The 2024 predecessor poster used several infrared ratios, including
+upper limits on the longer-to-shorter flux-density ratio. A
+monochromatic blackbody test gives threshold temperatures of 29.69 K for
+F90/F65 ≤3, 36.72 K for F100/F60 ≤3, 45.89 K for F140/F90 ≤1 and 43.23 K
+for F160/F90 ≤1. A gray 30 K blackbody would fail the latter three cuts
+if reliable detections exist in all relevant bands. In particular, a
+wavelength-density spectrum \(B_\lambda\) should not be directly
+interpreted as a Jy spectrum, which is a frequency-density spectrum
+\(B_\nu\). At 30 K their maxima plotted against wavelength differ. This
+is a reason to verify units, not proof of an implementation error.
+
+The later Phan 2025 preprint §3.3 retains the within-mission flux-ratio
+limit of 3, but does not retain the predecessor's stated long-band
+conditions. To assess the IRAS cut properly, we use the public relative
+spectral responses R(λ) and NASA's reference spectrum
+\(F_\nu\propto\nu^{-1}\). For temperature T, the color factor mapping
+true monochromatic flux to quoted catalogue flux is
+
+\[K_b(T)=\frac{\int B_\nu(\lambda,T)R_b(\lambda)\lambda^{-2}d\lambda}{B_\nu(\lambda_b,T)\int (\lambda/\lambda_b)R_b(\lambda)\lambda^{-2}d\lambda}.\]
+
+Numerical trapezoid integration of the published response samples gives
+K60=0.92702 and K100=0.97536 at 40 K, and 0.91216 and 0.99035 at 50 K,
+consistent with the rounded published correction table. The corrected
+catalogue ratio crosses 3 at 37.14771 K, rather than the monochromatic
+36.71547 K. At 30 K the modeled ratio is 4.96493; at 50 K it is 1.67826.
+The bandpass model therefore preserves the qualitative cold-spectrum
+selection effect. Noise, non-gray emissivity, nondetections and the
+exact treatment of missing bands may alter actual acceptance. The IRAS
+response calibration has its own uncertainties, especially for cold
+spectra. No claim is made about the unrecovered 2026 implementation.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.9\textwidth,height=\textheight]{iras_color_selection.png}
+\caption{Model IRAS color-selection curves. Neither curve is measured
+planetary photometry.}
+\end{figure}
+
+For the reported Phan pair, the nominal 100/60 ratio 0.52/0.24 gives
+43.51 K in this idealized bandpass model. The nominal AKARI 90/65 ratio
+3 does not agree with the corresponding simple gray model using
+approximate BSC corrections. The unreliable 65 µm measurement and
+unknown errors prevent a statistical thermal veto. The ratio result is
+also conditional on treating both IRAS bands as originating from a
+single source.
+
+The flux scaling used in this report is
+\(F_\nu=\pi(R_p/\Delta)^2 B_\nu(T)\) with unit emissivity. For example,
+a 1.3 Earth-radius, 30 K body at 200 AU produces far less than 0.2 Jy in
+the IRAS 60 µm band. At 800 AU flux is another factor of 16 lower.
+Survey cutoffs for larger and warmer planets do not directly describe
+such smaller objects.
+
+\section{Why a stationary catalogue is not a moving-object
+survey}\label{why-a-stationary-catalogue-is-not-a-moving-object-survey}
+
+For an object at heliocentric distance r AU, the maximum approximate
+opposite-season annual reflex displacement is \(2\times206264.806/r\)
+arcsec, i.e.~about 2063, 1031 and 516 arcsec at 200, 400 and 800 AU.
+Actual displacement depends on observing geometry. Intrinsic motion can
+add or subtract from that reflex. These scales exceed the beams of many
+infrared/submillimeter instruments, while within-hour apparent motion
+can be much smaller than the beam. Both limits matter: long-baseline
+coadds spread a moving source across the sky; short-baseline
+differencing intended to remove the stationary background can also
+remove a distant moving source.
+
+For a circular Gaussian beam with FWHM w and displacement d, the
+matched-filter response of a positive image minus a displaced negative
+image, normalized to an isolated positive peak, is
+
+\[1-\exp[-2\ln(2)(d/w)^2].\]
+
+This expression uses the autocorrelation of the Gaussian template and
+white, spatially independent noise. It is not the raw difference-map
+peak or a universal sensitivity law. At \(d\ll w\) it approaches zero
+quadratically. Real data have correlated background, beam asymmetry and
+filtering; injection/recovery in the actual reduction is needed. No
+original-pixel injection is included here.
+
+\section{Empirical cold-color
+contaminants}\label{empirical-cold-color-contaminants}
+
+The historical IRAS minisurvey sample of nine initially unidentified
+sources (Houck et al.~1984, 1985) gives a useful retrospective challenge
+set. The prior extraction recovered published 60 and 100 µm measurements
+and follow-up classifications. Eight objects were associated with
+galaxies and the ninth with cirrus. Nominal monochromatic gray blackbody
+temperatures for eight of nine fell between 25 and 50 K, despite
+nonplanetary explanations. Four objects were within the working ±15°
+ecliptic gate. One source (0422+009) had pointlike 60 µm emission in
+eight scans but pointlike 100 µm emission in only two; the extended and
+displaced long-wavelength feature makes its cold color unreliable. These
+are source-paper follow-up identities, not new spectroscopy. This
+selected sample does not estimate a population contamination fraction.
+See the separate experiment index for additional galaxy, dust and
+asteroid controls.
+
+The model for thermal flux density uses
+
+\[B_\nu(T)=\frac{2h\nu^3}{c^2}\frac{1}{e^{h\nu/k_BT}-1},\qquad F_\nu=\pi(R_p/\Delta)^2 B_\nu(T).\]
+
+The analysis uses unit emissivity and a spatially unresolved isothermal
+disk with observer distance Δ approximated by heliocentric distance. A
+plausible color is not unique to planets; a color inconsistent with this
+model need not reject every physically possible planet. Treat upper
+limits as censored information, not zero or a detection with an
+arbitrary error. Instrument response and beam-specific flux extraction
+should be matched before comparing spectra.
+
+\section{Real two-epoch linkage test:
+4C+41.17}\label{real-two-epoch-linkage-test-4c41.17}
+
+\subsection{Published inputs}\label{published-inputs}
+
+Wylezalek et al.~(2013) report SPIRE observations on 21 September 2010
+(ObsID 1342204958, 250/350/500 µm, 721 s) and PACS observations on 12
+October 2010 (ObsIDs 1342206336/7, 70/160 µm, 1404 s per scan). We use
+eight actual PACS 160 µm centroids and 27 actual SPIRE 250 µm centroids
+from their Table 3. They are band-level centroids, not exposure-level
+measurements; their individual uncertainties are unavailable. The field
+has ecliptic latitude about +18.5°, so it serves as a methodological
+test rather than a priority narrow-PX2 field.
+
+The source coordinates are included in
+\texttt{data/4c41\_centroids.csv}. We construct tangent coordinates
+using the scale 15 cos(41.509°) arcsec per second of right ascension and
+declination offsets in arcsec. The two observation dates are
+approximated by noon UTC. Analytical Earth ephemerides substitute for
+the Herschel spacecraft trajectory; they must not be used for a
+precision orbit claim.
+
+\subsection{Reproduced linking and
+controls}\label{reproduced-linking-and-controls}
+
+The calculated frozen-heliocentric reflex vector for the later relative
+to the earlier visit is (2808.8804, 23345.7271) arcsec·AU in east and
+north coordinates. For every one of the 216 cross-epoch pairs we search
+integer distances r=200--800 AU, using the Euclidean residual between
+the observed displacement and this vector divided by r. The fixed
+residual threshold is 5 arcsec. It is not a measured covariance or a
+fitted bound-orbit likelihood. This toy selection is deliberately
+simple; a true candidate requires motion and orbit fitting.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+PACS source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SPIRE source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Best grid distance (AU)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Minimum residual (arcsec)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+9 & 12 & 219 & 1.64 \\
+16 & 12 & 218 & 0.54 \\
+17 & 15 & 527 & 2.55 \\
+17 & 16 & 800 & 4.68 \\
+20 & 19 & 322 & 4.26 \\
+\end{longtable}\endgroup
+
+These are five apparent positional matches, not detections. Shift the
+PACS positions by +60 arcsec east, −60 east, +60 north and −60 north,
+retaining the real source pattern and repeating the full grid. The
+counts are 0, 1, 4 and 3. The unshifted five links are therefore not
+obviously exceptional relative to these limited controls. Four arbitrary
+shifts are not independent sky samples, and do not yield a meaningful
+discovery p-value.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.9\textwidth,height=\textheight]{shifted_controls.png}
+\caption{Apparent links from real catalogued coordinates and artificial
+coordinate displacements. These controls are transformations, not
+separate observations.}
+\end{figure}
+
+\subsection{Independent older submillimeter
+counterparts}\label{independent-older-submillimeter-counterparts}
+
+Greve et al.~(2007) report 12 1200 µm MAMBO sources in the same field,
+measured from combined March 2004 and winter 2004--2005 observations. We
+compare all eight distinct endpoints of the five apparent links with all
+12 MAMBO coordinates. Five endpoints have a counterpart within 5 arcsec;
+four shifted-coordinate controls produce zero matches each. The
+coordinate table and reconstruction are included. The positions of PACS
+9 and 16 are blended/close, so their matches are not five independent
+galaxies. Other reported FIR/MIR counterparts supply a plausible
+stationary explanation for the fifth pair (PACS20--SPIRE19), even though
+neither endpoint of that pair has a MAMBO match within 5 arcsec. This is
+an empirical stationary-contamination demonstration, not proof that no
+moving object is superposed in the field.
+
+The earlier calculation gave 46.655 arcsec as SPIRE19's nearest MAMBO
+separation; the rebuilt table calculation yields 44.380 arcsec. The
+discrepancy does not change the 5 or 10 arcsec classification. We use
+the rerun value and flag the transcription/reconstruction discrepancy.
+No independent third planetary centroid is present.
+
+\section{Feasibility example: M17SWex at 850
+µm}\label{feasibility-example-m17swex-at-850-uxb5m}
+
+\subsection{Observations and model}\label{observations-and-model}
+
+Park et al.~(2024, AJ 168:122) provide 24 actual JCMT visit dates (MJD),
+scan identifiers and 850 µm RMS values, February 2020--August 2023. One
+poor-quality visit is excluded as in the source paper. The field center
+is RA=274.625°, Dec=−16.8566667°, ecliptic latitude +6.51°. The
+numerical input table is \texttt{data/m17swex\_visits.csv}. The paper's
+source catalogue is derived from stationary maps; it does not provide an
+independent list of all moving detections.
+
+To test geometry and sensitivity, initialize a model at the field center
+in the first visit at heliocentric radius r. Intersect the ray with the
+radius-r sphere as in the heliocentric direction test above. Generate 32
+equally spaced circular-velocity directions in the plane perpendicular
+to the initial heliocentric radial vector. Propagate analytically with
+angular rate \(0.01720209895/r^{3/2}\) radians/day. These circular
+trajectories span many inclinations, including retrograde, with no
+population weighting. Subtract the model Earth vector at each date,
+project into the first epoch tangent plane and retain positions within
+an assumed circular radius of 900 arcsec (nominal PONG1800). Actual
+WCS/masks and individual scan timing are absent.
+
+The assumed beam is Gaussian with FWHM 14.6 arcsec. For weights
+\(w_i=\sigma_i^{-2}\), the modeled static-stack response at position x
+is
+
+\[A(x)=\frac{\sum_i w_i I_i\exp[-4\ln 2\,|x-p_i|^2/14.6^2]}{\sum_i w_i},\]
+
+where \(I_i\) is the nominal footprint indicator. The reported response
+is the maximum evaluated at individual visit centroids, not a continuous
+global optimum. The ideal aligned RMS is \(1/\sqrt{\sum_{I_i=1} w_i}\).
+This assumes independent noise, constant flux, a stable beam, accurate
+alignment and no filtering losses. A stationary control at the center
+has response 1 and all-visit nominal RMS 2.0685 mJy.
+
+\subsection{Reproduced results}\label{reproduced-results}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.19}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.23}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.23}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.25}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+r (AU)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Visits (min/med/max)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ideal aligned RMS range (mJy)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Static peak recovery (fraction)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+850 µm modeled flux at 30/40/50 K (mJy)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+200 & 5/7/14 & 2.573--4.356 & 0.0636--0.0849 & 20.54 / 29.56 / 38.65 \\
+400 & 13/16/23 & 2.069--2.634 & 0.0849--0.0864 & 5.14 / 7.39 / 9.66 \\
+800 & 23/23/23 & 2.069--2.069 & 0.0849--0.1051 & 1.28 / 1.85 / 2.42 \\
+\end{longtable}\endgroup
+
+The earlier calculation maximum at 800 AU was 0.1071; the rebuilt code
+evaluates a slightly different sampled-direction/visit-centroid grid and
+gives 0.1051. The qualitative result is robust to that small difference.
+At 200 AU, ideal track-aligned 5σ thresholds are roughly 12.86--21.78
+mJy, compared with 20.54--38.65 mJy for the assumed 30--50 K planet
+model. The ordinary unshifted coadd would retain at most about 3.28 mJy
+for the 50 K 200 AU example. At 400--800 AU the tested model falls below
+the corresponding 5σ thresholds. Larger radii, higher temperatures,
+different trajectories or observing coverage change these results.
+
+This is a strong motivation to inspect individual calibrated maps in the
+M17SWex field (proposal M20AL007), but not evidence of a planet, a
+statement of completeness or a detection limit applicable to every
+orbit. Real cloud emission, map filtering, covariance, local noise and
+the number of searched tracks must be modeled. Actual per-visit FITS
+products were not obtained.
+
+\section{Feasibility example: GASTON-GP dual-band
+data}\label{feasibility-example-gaston-gp-dual-band-data}
+
+Zhou et al.~(2026) provide actual median RMS per run for 11 GASTON-GP
+observing campaigns from 2017 to 2021 at 260 and 150 GHz. The
+\texttt{gaston\_runs.csv} table lists them. Assuming complete common
+coverage and independent Gaussian noise, combining all runs gives ideal
+RMS values 1.8151 and 0.5593 mJy. For model flux F in each band, the
+ideal joint significance is \(\sqrt{\sum_{i,b}(F_b/\sigma_{ib})^2}\).
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+Distance (AU) & Joint modeled SNR, T=30 K & T=40 K & T=50 K \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+200 & 10.33 & 14.36 & 18.40 \\
+400 & 2.58 & 3.59 & 4.60 \\
+800 & 0.65 & 0.90 & 1.15 \\
+\end{longtable}\endgroup
+
+The eighth-highest optimistic \emph{single-run joint} SNR at 200 AU is
+only 2.35, 3.26 or 4.17 for these temperatures. Thus the published
+eight-of-eleven detection requirement for stationary variability
+analysis would not select these hypothetical models, even before the
+stricter per-band condition and positional motion. It should not be
+interpreted as a completeness statement for moving bodies.
+
+The reported variable S174/G024.485+0.614 supplies a control: measured
+deep-map peaks 19.9 and 40.6 mJy/beam yield a 260/150 GHz ratio of 0.490
+and a spectral index −1.296. Gray 30--50 K blackbodies predict the
+opposite spectral slope (ratio roughly 2.74--2.85). Published repeated
+compact position and radio counterparts favor a stationary radio source.
+These are source-paper observations and interpretations, not new
+independently retrieved radio centroids; beam and variability weighting
+may affect the ratio. The model and literature evidence do not
+constitute a planetary candidate.
+
+\section{Proposed reproducible search and validation
+protocol}\label{proposed-reproducible-search-and-validation-protocol}
+
+\begin{itemize}
+\tightlist
+\item
+  Start with verified individual calibrated maps rather than survey
+  coadds; record observation start/end and exact observer ephemerides,
+  WCS, map masks, units, PSF and noise/covariance. Keep same-visit
+  simultaneous bands distinct from independent dates.
+\item
+  Generate a bound-orbit hypothesis bank with explicit
+  distance/inclination/velocity domain and propagate each orbit to
+  exposure-specific times. Include observer displacement, light time and
+  reference-frame conventions. Prune only with verified coverage and
+  defensible necessary conditions.
+\item
+  Measure matched-filter flux along each track in individual sky-frame
+  products; avoid suppressing a cold slow source with untested
+  subtraction or high-pass filtering. Combine bands with a forward model
+  and include correlated confusion and upper limits.
+\item
+  Use real local offset tracks, time scrambles, known moving bodies,
+  stationary sources, and artificial source injections through the full
+  reduction. Hold out at least one independent observing epoch; account
+  for the search trial factor and selection of candidate tracks. A
+  modeled ideal SNR is not a recovered-source significance.
+\item
+  Promote only an independently measured source trajectory compatible
+  with a bound orbit, after verifying instrumental, background, and
+  known-object alternatives. Publish search coverage and actual recovery
+  probabilities if claiming exclusions.
+\end{itemize}
+
+\section{Conclusions and limitations}\label{conclusions-and-limitations}
+
+The numerical controls establish that cold colors, apparent two-epoch
+geometric links and fixed-position survey selection are insufficient
+alone. The M17SWex and GASTON-GP observations are particularly useful
+\textbf{conditional} near-200 AU testbeds because their real multi-epoch
+timing and noise metadata are accessible. Native pixel access, exact
+observer geometry, image transfer functions, candidate-level
+uncertainties and independent astrometry are missing. No existing sky
+region was observationally ruled out by the feasibility simulations. No
+new planet or independently corroborated candidate was found. All public
+release material should preserve that distinction.
+
+\section{Data availability and observational
+limits}\label{data-availability-and-observational-limits}
+
+The accompanying \texttt{infrared-research.zip} contains the 11 input
+CSV tables, provenance guide, analysis program, numerical output and
+figure-generation code. Run \texttt{python\ analysis/reproduce.py} from
+the extracted archive. The two original figures are also supplied
+alongside this TeX source. Native IRAS detector profiles, AKARI scan WCS
+and masks, spacecraft state vectors, and individual JCMT and IRAM
+calibrated maps were not retrieved. The scan targets are routing
+predictions only. No native-pixel completeness or sky exclusion is
+established. The historical unreproduced orbit counts, poster triplet
+fingerprint and single-epoch lead are not used as scientific results in
+this paper.
+
+\section{References}\label{references}
+
+\begin{itemize}
+\item
+  Phan, T. L., et al.~(2025), \emph{A Search for Planet Nine with IRAS
+  and AKARI Data}.
+  \href{https://doi.org/10.1017/pasa.2025.10024}{Journal DOI};
+  \href{https://arxiv.org/html/2504.17288v1}{preprint §3.3, Table 2}.
+\item
+  Chen et al.~(2025),
+  \href{https://doi.org/10.1017/pasa.2025.10037}{journal DOI};
+  \href{https://arxiv.org/abs/2506.12854}{preprint and Fig. 6}.
+\item
+  Sedgwick \& Serjeant (2022),
+  \href{https://doi.org/10.1093/mnras/stac2044}{DOI};
+  \href{https://oro.open.ac.uk/84507/1/stac2044.pdf}{paper}.
+\item
+  Rowan-Robinson (2021 preprint),
+  \href{https://arxiv.org/abs/2111.03831}{IRAS distant-planet search}.
+\item
+  Phan,
+  \href{https://indico.phys.nthu.edu.tw/event/89/contributions/111/attachments/53/94/Terry_L_Phan-Poster.pdf}{2024
+  poster};
+  \href{https://indico.phys.nthu.edu.tw/event/188/contributions/912/attachments/304/461/Terry_Long_Phan-Poster_Competition-2026.pdf}{March
+  2026 poster}.
+\item
+  NASA IRAS Explanatory Supplement,
+  \href{https://lambda.gsfc.nasa.gov/data/interfaces/iras/spectral_resp.html}{response
+  functions},
+  \href{https://lambda.gsfc.nasa.gov/data/interfaces/iras/colorcorr.html}{color
+  correction},
+  \href{https://irsa.ipac.caltech.edu/IRASdocs/exp.sup/ch2/C4.html}{detector
+  geometry};
+  \href{https://sbnarchive.psi.edu/pds3/iras/IRAS_6_SDR_SATELLITE_STATUS_V1_1/data/}{PDS
+  scan archive}.
+\item
+  AKARI
+  \href{https://data.darts.isas.jaxa.jp/pub/akari/AKARI-FIS_Catalogue_AllSky_BrightSource_1.0/AKARI-FIS_BSC_V1_RN.pdf}{FIS
+  Bright Source Catalogue release notes}.
+\item
+  Houck et al.~(1984),
+  \href{https://doi.org/10.1086/184224}{unidentified IRAS minisurvey
+  sources}; Houck et al.~(1985),
+  \href{https://doi.org/10.1086/184431}{follow-up}.
+\item
+  Wylezalek et al.~(2013),
+  \href{https://doi.org/10.1093/mnras/sts264}{4C+41.17 Herschel
+  imaging}, \href{https://academic.oup.com/view-large/91772824}{source
+  Table 3}.
+\item
+  Greve et al.~(2007),
+  \href{https://doi.org/10.1111/j.1365-2966.2007.12292.x}{4C+41.17
+  wide-field millimeter imaging}.
+\item
+  Park et al.~(2024), \href{https://arxiv.org/abs/2407.03445}{M17SWex
+  submillimeter and mid-infrared variability}, AJ 168:122.
+\item
+  Zhou et al.~(2026),
+  \href{https://doi.org/10.1093/mnras/stag459}{GASTON-GP},
+  \href{https://arxiv.org/abs/2603.05351}{preprint}.
+\item
+  Valiante et al.,
+  \href{https://doi.org/10.1093/mnras/stw1806}{H-ATLAS};
+  \href{https://www.cadc.hia-iha.nrc-cnrc.gc.ca/en/doc/data/}{CADC JCMT
+  archive data access};
+  \href{https://iram-institute.org/science-portal/data-archive/}{IRAM
+  data archive}.
+\end{itemize}
+
+\end{document}

@@ -1,5 +1,11 @@
 # PlanetX
 
+## Papers
+
+[Far-infrared candidate reconstruction and motion-aware searches (PDF)](planetx-infrared.pdf) · [LaTeX](planetx-infrared.tex). This paper reconstructs reported candidate positions, uses actual IRAS response curves to evaluate infrared selection and quantifies signal loss when moving sources are stacked at a fixed position.
+
+[Spectral and optical source association (PDF)](planetx-observational-controls.pdf) · [LaTeX](planetx-observational-controls.tex). The controls include SPHEREx chance associations, a false DECam linkage ruled out by simultaneous detections and an occultation test with independent observing sites.
+
 ## Infrared and submillimeter searches
 
 These studies examine how survey selection, motion between visits and stationary background sources affect searches for a distant Solar System planet. They use published observations, finite numerical checks and explicitly labeled simulations. No candidate in this release has independent observational confirmation.
