@@ -1,0 +1,439 @@
+{
+  "status": "reconstructed calculations on published numerical inputs; no new detections",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "swisseph": "2.10.03"
+  },
+  "bandpass": {
+    "bandpass_cut_K": 37.14771129575595,
+    "monochromatic_cut_K": 36.715466364068654,
+    "ratio_30K": 4.964931978139457,
+    "ratio_50K": 1.6782606069816348,
+    "candidate_nominal_K": 43.51179765502458,
+    "validation_K": {
+      "40": [
+        0.9270208893628955,
+        0.9753563890392988
+      ],
+      "50": [
+        0.9121604429082503,
+        0.9903532015615258
+      ]
+    },
+    "poster_thresholds_K": {
+      "90/65": 29.69114963350058,
+      "100/60": 36.715466364068654,
+      "140/90": 45.894456739904,
+      "160/90": 43.23389309512946
+    }
+  },
+  "direction": {
+    "Phan_IRAS_lambda_range_deg": [
+      5.517652351693333,
+      5.994947842757838
+    ],
+    "Phan_AKARI_lambda_range_deg": [
+      4.860052349949009,
+      5.25447203223114
+    ],
+    "Phan_delta_lambda_range_deg": [
+      -1.1348954928088295,
+      -0.2631803194621929
+    ],
+    "synthetic_control_delta_deg": 0.6999999999999966,
+    "Chen_catalog_ecliptic_lat_deg": [
+      -29.881475302521498,
+      -32.31690581095404
+    ],
+    "Sedgwick_same_frame_assumed_J2000": [
+      {
+        "id": "93",
+        "assumed_J2000_ecliptic_lat_deg": [
+          -17.28104592385671,
+          -17.4403723309231
+        ],
+        "separation_arcmin": 18.883602737161592
+      },
+      {
+        "id": "98",
+        "assumed_J2000_ecliptic_lat_deg": [
+          -2.2104242241334533,
+          -2.4115526802020084
+        ],
+        "separation_arcmin": 19.21498552432949
+      },
+      {
+        "id": "177",
+        "assumed_J2000_ecliptic_lat_deg": [
+          58.234785537648186,
+          58.59949880699607
+        ],
+        "separation_arcmin": 22.00838499887429
+      },
+      {
+        "id": "247",
+        "assumed_J2000_ecliptic_lat_deg": [
+          -29.091021649239707,
+          -29.235767527466972
+        ],
+        "separation_arcmin": 24.018246552369686
+      },
+      {
+        "id": "252",
+        "assumed_J2000_ecliptic_lat_deg": [
+          -23.94871059037326,
+          -24.010940732777595
+        ],
+        "separation_arcmin": 23.753216122488798
+      }
+    ]
+  },
+  "chen": {
+    "pairs": [
+      {
+        "distance_AU": 200,
+        "Jan_minus_July_east_north_arcsec": [
+          -1941.4891793860675,
+          -696.2639471729897
+        ],
+        "magnitude_arcsec": 2062.562415493431,
+        "approx_bound_drift_arcsec": 330.67057348659756,
+        "inside_30arcmin_square_possible": false,
+        "July_pair_reflex_arcsec": 0.60078770866187
+      },
+      {
+        "distance_AU": 300,
+        "Jan_minus_July_east_north_arcsec": [
+          -1294.3261195907116,
+          -464.1759647819932
+        ],
+        "magnitude_arcsec": 1375.0416103289542,
+        "approx_bound_drift_arcsec": 179.2401995775218,
+        "inside_30arcmin_square_possible": true,
+        "July_pair_reflex_arcsec": 0.4005251391079133
+      },
+      {
+        "distance_AU": 400,
+        "Jan_minus_July_east_north_arcsec": [
+          -970.7445896930337,
+          -348.13197358649484
+        ],
+        "magnitude_arcsec": 1031.2812077467156,
+        "approx_bound_drift_arcsec": 116.17635784773881,
+        "inside_30arcmin_square_possible": true,
+        "July_pair_reflex_arcsec": 0.300393854330935
+      },
+      {
+        "distance_AU": 500,
+        "Jan_minus_July_east_north_arcsec": [
+          -776.595671754427,
+          -278.5055788691959
+        ],
+        "magnitude_arcsec": 825.0249661973725,
+        "approx_bound_drift_arcsec": 83.02476623681248,
+        "inside_30arcmin_square_possible": true,
+        "July_pair_reflex_arcsec": 0.240315083464748
+      },
+      {
+        "distance_AU": 800,
+        "Jan_minus_July_east_north_arcsec": [
+          -485.37229484651687,
+          -174.06598679324742
+        ],
+        "magnitude_arcsec": 515.6406038733578,
+        "approx_bound_drift_arcsec": 40.945954174083205,
+        "inside_30arcmin_square_possible": true,
+        "July_pair_reflex_arcsec": 0.1501969271654675
+      }
+    ],
+    "July_interval_minutes": 99.44706670939922,
+    "July_flux_ratio": 2.655737704918033,
+    "Chen_separation_deg": 3.0350683726848584,
+    "Chen_approx_bound_200_AU_deg": 0.19079864049230735
+  },
+  "crossmatch": {
+    "pair_count": 216,
+    "approximate_reflex_arcsec_AU": [
+      2808.880431939063,
+      23345.727071089706
+    ],
+    "tight_pairs_PACS_SPIRE_AU_residual_arcsec": [
+      [
+        9,
+        12,
+        219,
+        1.6422477932532986
+      ],
+      [
+        16,
+        12,
+        218,
+        0.5364087080904812
+      ],
+      [
+        17,
+        15,
+        527,
+        2.550618702760128
+      ],
+      [
+        17,
+        16,
+        800,
+        4.6821666457800575
+      ],
+      [
+        20,
+        19,
+        322,
+        4.259304414091971
+      ]
+    ],
+    "shifted_counts_5arcsec": [
+      0,
+      1,
+      4,
+      3
+    ],
+    "MAMBO_nearest": [
+      {
+        "instrument": "PACS",
+        "id": 9,
+        "mambo_id": 4,
+        "separation_arcsec": 4.510879665528226
+      },
+      {
+        "instrument": "SPIRE",
+        "id": 12,
+        "mambo_id": 5,
+        "separation_arcsec": 2.5469607062573822
+      },
+      {
+        "instrument": "PACS",
+        "id": 16,
+        "mambo_id": 4,
+        "separation_arcsec": 3.3934893381654265
+      },
+      {
+        "instrument": "PACS",
+        "id": 17,
+        "mambo_id": 2,
+        "separation_arcsec": 2.5469607062573822
+      },
+      {
+        "instrument": "SPIRE",
+        "id": 15,
+        "mambo_id": 4,
+        "separation_arcsec": 18.706035653987346
+      },
+      {
+        "instrument": "SPIRE",
+        "id": 16,
+        "mambo_id": 4,
+        "separation_arcsec": 1.2734803531285872
+      },
+      {
+        "instrument": "PACS",
+        "id": 20,
+        "mambo_id": 2,
+        "separation_arcsec": 32.4196719774886
+      },
+      {
+        "instrument": "SPIRE",
+        "id": 19,
+        "mambo_id": 4,
+        "separation_arcsec": 44.379920695599004
+      }
+    ],
+    "MAMBO_within_5arcsec": 5,
+    "MAMBO_shifted_counts": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "m17swex": {
+    "n_visits": 23,
+    "static_control_rms_mJy": 2.068532331439166,
+    "results": [
+      {
+        "distance_AU": 200,
+        "visits_min_median_max": [
+          5,
+          7.0,
+          14
+        ],
+        "aligned_rms_range_mJy": [
+          2.572957814884642,
+          4.355745370538756
+        ],
+        "static_coadd_peak_response_range": [
+          0.06363512799240262,
+          0.08488050002398635
+        ],
+        "blackbody_850mJy_T30_40_50": [
+          20.54338161703378,
+          29.56314678576042,
+          38.65470885946019
+        ]
+      },
+      {
+        "distance_AU": 400,
+        "visits_min_median_max": [
+          13,
+          16.0,
+          23
+        ],
+        "aligned_rms_range_mJy": [
+          2.068532331439166,
+          2.6342209220609174
+        ],
+        "static_coadd_peak_response_range": [
+          0.08488050002398635,
+          0.08642452428111841
+        ],
+        "blackbody_850mJy_T30_40_50": [
+          5.135845404258445,
+          7.390786696440105,
+          9.663677214865048
+        ]
+      },
+      {
+        "distance_AU": 800,
+        "visits_min_median_max": [
+          23,
+          23.0,
+          23
+        ],
+        "aligned_rms_range_mJy": [
+          2.068532331439166,
+          2.068532331439166
+        ],
+        "static_coadd_peak_response_range": [
+          0.08488050002398635,
+          0.10510205971376635
+        ],
+        "blackbody_850mJy_T30_40_50": [
+          1.2839613510646113,
+          1.8476966741100262,
+          2.415919303716262
+        ]
+      }
+    ],
+    "note": "Tangent basis phase convention can change the sampled direction extrema slightly relative to A085."
+  },
+  "gaston": {
+    "inverse_variance_rms_mJy": [
+      1.8150513759988867,
+      0.5592788736433276
+    ],
+    "results": [
+      {
+        "r_AU": 200,
+        "T_K": 30,
+        "flux_mJy": [
+          12.09583137010687,
+          4.417413145689745
+        ],
+        "ideal_joint_SNR": 10.334223365985336,
+        "8th_highest_single_run_SNR": 2.3502492422048595
+      },
+      {
+        "r_AU": 200,
+        "T_K": 40,
+        "flux_mJy": [
+          17.042007780252266,
+          6.075598409475896
+        ],
+        "ideal_joint_SNR": 14.35858867216912,
+        "8th_highest_single_run_SNR": 3.2606624872237644
+      },
+      {
+        "r_AU": 200,
+        "T_K": 50,
+        "flux_mJy": [
+          22.009578284281353,
+          7.7361707701291325
+        ],
+        "ideal_joint_SNR": 18.395075254544533,
+        "8th_highest_single_run_SNR": 4.173640761566766
+      },
+      {
+        "r_AU": 400,
+        "T_K": 30,
+        "flux_mJy": [
+          3.0239578425267175,
+          1.1043532864224364
+        ],
+        "ideal_joint_SNR": 2.583555841496334,
+        "8th_highest_single_run_SNR": 0.5875623105512149
+      },
+      {
+        "r_AU": 400,
+        "T_K": 40,
+        "flux_mJy": [
+          4.260501945063067,
+          1.518899602368974
+        ],
+        "ideal_joint_SNR": 3.58964716804228,
+        "8th_highest_single_run_SNR": 0.8151656218059411
+      },
+      {
+        "r_AU": 400,
+        "T_K": 50,
+        "flux_mJy": [
+          5.502394571070338,
+          1.9340426925322831
+        ],
+        "ideal_joint_SNR": 4.598768813636133,
+        "8th_highest_single_run_SNR": 1.0434101903916915
+      },
+      {
+        "r_AU": 800,
+        "T_K": 30,
+        "flux_mJy": [
+          0.7559894606316794,
+          0.2760883216056091
+        ],
+        "ideal_joint_SNR": 0.6458889603740835,
+        "8th_highest_single_run_SNR": 0.14689057763780372
+      },
+      {
+        "r_AU": 800,
+        "T_K": 40,
+        "flux_mJy": [
+          1.0651254862657666,
+          0.3797249005922435
+        ],
+        "ideal_joint_SNR": 0.89741179201057,
+        "8th_highest_single_run_SNR": 0.20379140545148527
+      },
+      {
+        "r_AU": 800,
+        "T_K": 50,
+        "flux_mJy": [
+          1.3755986427675846,
+          0.4835106731330708
+        ],
+        "ideal_joint_SNR": 1.1496922034090333,
+        "8th_highest_single_run_SNR": 0.26085254759792287
+      }
+    ],
+    "S174_measured_peak_ratio": 0.4901477832512315,
+    "S174_measured_spectral_index": -1.296342302488402
+  },
+  "rowan": {
+    "diagonal": [
+      10,
+      18
+    ],
+    "off_diagonal": [
+      9,
+      57
+    ],
+    "warning": "Selection-conditioned counts; not independent significance."
+  }
+}
